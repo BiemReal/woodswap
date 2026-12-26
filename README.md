@@ -1,25 +1,27 @@
-# Wood Swap (NeoForge 1.21.1)
+Generated structures use chests, bookshelves, ladders and beehives that match their wood type.
 
-## Build
-Requires JDK 21. Run `./gradlew build` (Windows: `gradlew.bat build`).
-The jar is written to `build/libs/`.
-Install it with Woodworks and Blueprint. Quark (and Zeta) are optional.
+A village in the taiga gets spruce chests, a woodland mansion gets dark oak, and so on. Wood Swap is for NeoForge 1.21.1 and uses the wooden blocks from Woodworks and Quark.
 
-## Testing mods
-`./gradlew runClient` downloads and loads Woodworks, Blueprint, Every Compat and
-Moonlight Lib. They are dev only and are not included in the built jar.
+**How it works**
+- During world generation, vanilla chests, trapped chests, bookshelves, chiseled bookshelves, ladders and beehives are swapped for wooden variants.
+- Listed structures use their own wood. Other places use the default wood (oak), or keep the wood Quark chose for a chest.
+- Placing a vanilla chest or trapped chest gives you the default wood version.
+- Dropped vanilla chests turn into the default wood chest.
+- When a wooden replacement exists, the vanilla chest is removed from crafting recipes and the creative menu.
+- With Boatload, naturally generated chest minecarts and chest boats get a chest that matches the biome.
 
-## Config
-`config/woodswap-common.toml`: default wood, per-structure woods, on/off switches.
+**Mod support**
+- Woodworks (with Blueprint): the main source of wooden blocks. Recommended.
+- Quark (with Zeta): optional. Adds nether brick chests for Nether Fortresses and purpur chests for End Cities.
+- Boatload: optional. Needed for chest minecart and chest boat variants.
+- Every Compat (with Moonlight Lib): optional. Lets you use woods from other mods.
 
-## Every Compat (optional)
-Install Every Compat and Moonlight Lib to use modded woods, for example in
-`structureWoods` (`modid:structure=biomesoplenty:fir`) or as `defaultWood`.
+**Configuration**
+- woodswap-common.toml: choose the default wood, set a wood for each structure (including modded ones), and turn features on or off.
+- woodswap-vehicles.toml: set the wood for each biome. Unlisted biomes can detect it from their trees.
+- Woodworks settings for wooden chests, bookshelves, ladders and beehives are also respected.
 
-## Testing
-Only newly generated chunks change. `/place structure` bypasses the replacement,
-so use `/locate structure minecraft:mansion` and travel to unexplored terrain.
-
-## Limits
-- The spawn bonus chest and already-generated chunks stay vanilla.
-- Oak has no Woodworks ladder, bookshelf or beehive: the vanilla ones are oak.
+**Notes**
+- World generation changes only appear in newly generated chunks.
+- /place structure skips the replacement. To test, use /locate structure and travel to unexplored terrain.
+- Woodworks has no oak ladder, bookshelf or beehive, because the vanilla ones are already oak.
