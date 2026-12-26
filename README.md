@@ -1,3 +1,5 @@
+![Logo](https://cdn.modrinth.com/data/cached_images/2ce4e31c18ca949b9c0f30b8b591ea2565b96eba.png)
+
 Generated structures use chests, bookshelves, ladders and beehives that match their wood type.
 
 A village in the taiga gets spruce chests, a woodland mansion gets dark oak, and so on. Wood Swap is for NeoForge 1.21.1 and uses the wooden blocks from Woodworks and Quark.
