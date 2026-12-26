@@ -1,0 +1,7 @@
+{
+  "required": true,
+  "package": "com.biem.woodswap.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": ["WorldGenRegionMixin", "BlockItemMixin", "WorldGenRegionEntityMixin", "RecipeManagerMixin", "ZetaModuleMixin", "BonusChestFeatureMixin"],
+  "injectors": { "defaultRequire": 1 }
+}
