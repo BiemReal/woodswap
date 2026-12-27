@@ -20,6 +20,12 @@ public final class WoodworksSettings {
                 .getStructureWithPieceAt(pos, StructureTags.VILLAGE).isValid();
     }
 
+    /** False if Woodworks' "in Villages" option is off for this kind. */
+    public static boolean allowsInVillages(String kind) {
+        String option = option(kind);
+        return option == null || option.equals("woodenBeehives") || read(option + "InVillages");
+    }
+
     private static String option(String kind) {
         return switch (kind) {
             case "CHEST", "TRAPPED_CHEST" -> "woodenChests";

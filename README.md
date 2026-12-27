@@ -25,5 +25,4 @@ A village in the taiga gets spruce chests, a woodland mansion gets dark oak, and
 
 **Notes**
 - World generation changes only appear in newly generated chunks.
-- /place structure skips the replacement. To test, use /locate structure and travel to unexplored terrain.
 - Woodworks has no oak ladder, bookshelf or beehive, because the vanilla ones are already oak.

@@ -29,19 +29,30 @@ public final class Config {
                 "With Quark also: nether_brick purpur prismarine (chests only)",
                 "With Every Compat also: modid:wood, e.g. biomesoplenty:fir")
             .defineListAllowEmpty("structureWoods", List.of(
-                "minecraft:mansion=dark_oak",
-                "minecraft:pillager_outpost=dark_oak",
-                "minecraft:ancient_city=dark_oak",
-                "minecraft:mineshaft_mesa=dark_oak",
-                "minecraft:village_plains=oak",
-                "minecraft:village_desert=jungle",
-                "minecraft:village_savanna=acacia",
-                "minecraft:village_taiga=spruce",
-                "minecraft:village_snowy=spruce",
-                "minecraft:igloo=spruce",
-                "minecraft:jungle_pyramid=jungle",
-                "minecraft:fortress=nether_brick",
-                "minecraft:end_city=purpur"
+                    "minecraft:mansion=dark_oak",
+                    "minecraft:pillager_outpost=dark_oak",
+                    "minecraft:ancient_city=dark_oak",
+                    "minecraft:mineshaft_mesa=dark_oak",
+                    "minecraft:village_plains=oak",
+                    "minecraft:village_desert=jungle",
+                    "minecraft:village_savanna=acacia",
+                    "minecraft:village_taiga=spruce",
+                    "minecraft:village_snowy=spruce",
+                    "minecraft:igloo=spruce",
+                    "minecraft:jungle_pyramid=jungle",
+                    "minecraft:fortress=nether_brick",
+                    "minecraft:end_city=purpur",
+                    "#quark:oak_chest_structures=oak",
+                    "#quark:spruce_chest_structures=spruce",
+                    "#quark:birch_chest_structures=birch",
+                    "#quark:jungle_chest_structures=jungle",
+                    "#quark:acacia_chest_structures=acacia",
+                    "#quark:dark_oak_chest_structures=dark_oak",
+                    "#quark:mangrove_chest_structures=mangrove",
+                    "#quark:cherry_chest_structures=cherry",
+                    "#quark:bamboo_chest_structures=bamboo",
+                    "#quark:crimson_chest_structures=crimson",
+                    "#quark:warped_chest_structures=warped"
             ), () -> "minecraft:example=oak", o -> o instanceof String s && s.split("=").length == 2);
         SPEC = b.build();
     }

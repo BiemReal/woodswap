@@ -5,6 +5,11 @@ import net.minecraft.core.Holder;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.tags.StructureTags;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.WorldGenRegion;
 import net.minecraft.tags.TagKey;
@@ -22,6 +27,8 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
+import java.util.function.Predicate;
+import java.util.function.Supplier;
 
 public final class Replacer {
     private static final Set<String> WOODS = Set.of("oak", "spruce", "birch", "jungle", "acacia",
@@ -30,6 +37,45 @@ public final class Replacer {
     private enum Kind { CHEST, TRAPPED_CHEST, BOOKSHELF, CHISELED_BOOKSHELF, LADDER, BEEHIVE }
 
     public static BlockState replace(WorldGenRegion region, BlockPos pos, BlockState state) {
+        return replace(state, kind -> WoodworksSettings.allowsInVillage(region, pos, kind),
+                () -> structureWood(region, pos));
+    }
+
+    /** /place structure writes straight into the ServerLevel, so swap the blocks afterwards. */
+    public static void replacePlaced(ServerLevel level, StructureStart start) {
+        Holder<Structure> holder = level.registryAccess().registryOrThrow(Registries.STRUCTURE)
+                .wrapAsHolder(start.getStructure());
+        boolean village = holder.is(StructureTags.VILLAGE);
+        String wood = woodFor(List.of(holder));
+        for (StructurePiece piece : start.getPieces()) {
+            BoundingBox box = piece.getBoundingBox();
+            for (BlockPos pos : BlockPos.betweenClosed(box.minX(), box.minY(), box.minZ(),
+                    box.maxX(), box.maxY(), box.maxZ())) {
+                BlockState old = level.getBlockState(pos);
+                BlockState next = replace(old,
+                        kind -> !village || WoodworksSettings.allowsInVillages(kind), () -> wood);
+                if (next != old) swap(level, pos, next);
+            }
+        }
+    }
+
+    /** Swaps a block without losing its loot table or contents. */
+    private static void swap(ServerLevel level, BlockPos pos, BlockState state) {
+        BlockEntity old = level.getBlockEntity(pos);
+        CompoundTag data = old == null ? null : old.saveWithoutMetadata(level.registryAccess());
+        // Removed first, so the old chest doesn't drop its items.
+        level.removeBlockEntity(pos);
+        level.setBlock(pos, state, Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE);
+        BlockEntity placed = level.getBlockEntity(pos);
+        if (data != null && placed != null) {
+            placed.loadWithComponents(data, level.registryAccess());
+            placed.setChanged();
+            level.sendBlockUpdated(pos, state, state, Block.UPDATE_CLIENTS);
+        }
+    }
+
+    private static BlockState replace(BlockState state, Predicate<String> villageAllows,
+                                      Supplier<String> structureWood) {
         Block block = state.getBlock();
         Kind kind = vanillaKind(block);
         String quarkWood = null;
@@ -47,9 +93,9 @@ public final class Replacer {
             }
         }
         if (kind == null || !enabled(kind)) return state;
-        if (!WoodworksSettings.allowsInVillage(region, pos, kind.name())) return state;
+        if (!villageAllows.test(kind.name())) return state;
 
-        String wood = structureWood(region, pos);
+        String wood = structureWood.get();
         if (wood == null) wood = quarkWood != null ? quarkWood : Config.DEFAULT_WOOD.get();
         if (wood.startsWith("minecraft:")) wood = wood.substring("minecraft:".length());
 
@@ -175,7 +221,10 @@ public final class Replacer {
                 }
             }
         });
+        return woodFor(here);
+    }
 
+    private static String woodFor(List<Holder<Structure>> here) {
         // Config order decides which wins where structures overlap.
         for (Map.Entry<String, String> entry : Config.structureWoods().entrySet()) {
             String key = entry.getKey();

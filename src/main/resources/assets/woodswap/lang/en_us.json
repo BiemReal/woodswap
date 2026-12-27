@@ -1,0 +1,22 @@
+{
+  "woodswap.configuration.title": "Wood Swap Settings",
+  "woodswap.configuration.section.woodswap.common.toml": "General Settings",
+  "woodswap.configuration.section.woodswap.common.toml.title": "Wood Swap: General",
+  "woodswap.configuration.section.woodswap.vehicles.toml": "Vehicle Settings",
+  "woodswap.configuration.section.woodswap.vehicles.toml.title": "Wood Swap: Vehicles",
+
+  "woodswap.configuration.defaultWood": "Default Wood",
+  "woodswap.configuration.bonusChestWood": "Bonus Chest Wood",
+  "woodswap.configuration.replaceChests": "Replace Chests",
+  "woodswap.configuration.replaceBookshelves": "Replace Bookshelves",
+  "woodswap.configuration.replaceLadders": "Replace Ladders",
+  "woodswap.configuration.replaceBeehives": "Replace Beehives",
+  "woodswap.configuration.replacePlacedChests": "Replace Placed Chests",
+  "woodswap.configuration.quarkStoneChests": "Quark Stone Chests",
+  "woodswap.configuration.structureWoods": "Structure Woods",
+
+  "woodswap.configuration.replaceChestMinecarts": "Replace Chest Minecarts",
+  "woodswap.configuration.replaceChestBoats": "Replace Chest Boats",
+  "woodswap.configuration.detectTrees": "Detect Biome Trees",
+  "woodswap.configuration.biomeWoods": "Biome Woods"
+}
