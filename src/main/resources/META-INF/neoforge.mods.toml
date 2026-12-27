@@ -5,14 +5,17 @@ issueTrackerURL = "https://github.com/BiemReal/woodswap/issues"
 
 [[mods]]
 modId = "woodswap"
-version = "1.1.0"
+version = "1.2.0"
+itemIcon = "minecraft:oak_planks"
 displayName = "Woodswap"
 logoFile = "logo.png"
 logoBlur = false
-description = "Makes structure wood blocks match their wood type using Woodworks and Quark."
+displayURL = "https://modrinth.com/mod/woodswap"
+issueTrackerURL = "https://github.com/BiemReal/woodswap/issues"
+description = "Makes structure wood blocks match their wood type using Woodworks. Supports Quark and No Man's Land."
 
 [modproperties.woodswap]
-catalogueImageIcon = "icon.png"
+catalogueItemIcon = "minecraft:oak_planks"
 catalogueBackground = "background.png"
 configuredBackground = "minecraft:textures/block/oak_planks.png"
 
@@ -39,6 +42,12 @@ ordering = "AFTER"
 modId = "boatload"
 type = "optional"
 versionRange = "[6.1.0,)"
+ordering = "AFTER"
+
+[[dependencies.woodswap]]
+modId = "nomansland"
+type = "optional"
+versionRange = "[0,)"
 ordering = "AFTER"
 
 [[dependencies.woodswap]]

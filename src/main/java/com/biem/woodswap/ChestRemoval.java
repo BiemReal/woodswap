@@ -15,14 +15,16 @@ import java.util.function.Predicate;
 
 @EventBusSubscriber(modid = WoodSwap.ID)
 public final class ChestRemoval {
-    /** Any vanilla chest dropped into the world becomes the default wood chest. */
+    /** Vanilla chests become the dimension's chest, Quark wooden chests the Woodworks one. */
     @SubscribeEvent
     static void onItemDrop(EntityJoinLevelEvent event) {
         if (event.getLevel().isClientSide() || !(event.getEntity() instanceof ItemEntity item)) return;
         ItemStack stack = item.getItem();
-        if (!stack.is(Items.CHEST)) return;
-        Replacer.chestFor(Config.DEFAULT_WOOD.get())
-                .ifPresent(chest -> item.setItem(stack.transmuteCopy(chest, stack.getCount())));
+        var dimension = event.getLevel().dimension();
+        var replacement = stack.is(Items.CHEST) ? Replacer.placedChestFor(dimension)
+                : stack.is(Items.TRAPPED_CHEST) ? Replacer.trappedChestFor(dimension)
+                : Replacer.woodworksFor(net.minecraft.world.level.block.Block.byItem(stack.getItem()));
+        replacement.ifPresent(chest -> item.setItem(stack.transmuteCopy(chest, stack.getCount())));
     }
 
     @EventBusSubscriber(modid = WoodSwap.ID, bus = EventBusSubscriber.Bus.MOD)
@@ -30,8 +32,7 @@ public final class ChestRemoval {
         // Lowest priority, so Quark has already added its chests.
         @SubscribeEvent(priority = EventPriority.LOWEST)
         static void onBuildTab(BuildCreativeModeTabContentsEvent event) {
-            boolean noVanilla = QuarkChests.vanillaChestReplaced();
-            Predicate<ItemStack> hide = s -> (noVanilla && s.is(Items.CHEST)) || QuarkChests.isHidden(s);
+            Predicate<ItemStack> hide = s -> QuarkChests.isReplacedVanilla(s) || QuarkChests.isHidden(s);
             List.copyOf(event.getParentEntries()).stream().filter(hide)
                     .forEach(s -> event.remove(s, TabVisibility.PARENT_TAB_ONLY));
             List.copyOf(event.getSearchEntries()).stream().filter(hide)

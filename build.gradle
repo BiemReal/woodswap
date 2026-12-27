@@ -3,7 +3,7 @@ plugins {
     id 'net.neoforged.moddev' version '2.0.148'
 }
 
-version = '1.1.0'
+version = '1.2.0'
 group = 'com.biem.woodswap'
 base { archivesName = 'woodswap-1.21.1' }
 
@@ -41,6 +41,7 @@ dependencies {
     localRuntime 'com.teamabnormals:blueprint:1.21.1-8.2.4'
     localRuntime 'com.teamabnormals:woodworks:1.21.1-4.1.1'
     localRuntime 'com.teamabnormals:boatload:1.21.1-6.1.4'
+    localRuntime 'maven.modrinth:no-mans-land:1.6.4'
     localRuntime 'maven.modrinth:qnQsVE2z:pMjjsBGF' // Quark 4.1-488
     localRuntime 'maven.modrinth:MVARlG2f:9GjNW2Gf' // Zeta 1.1-40
     localRuntime 'maven.modrinth:twkfQtEc:QApXKOnl' // Moonlight Lib 3.9.3

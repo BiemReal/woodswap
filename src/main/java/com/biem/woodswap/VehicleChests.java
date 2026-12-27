@@ -43,8 +43,10 @@ public final class VehicleChests {
         BlockPos pos = entity.blockPosition();
         int surface = region.getHeight(Heightmap.Types.OCEAN_FLOOR_WG, pos.getX(), pos.getZ());
         Holder<Biome> biome = region.getBiome(new BlockPos(pos.getX(), surface, pos.getZ()));
-        Optional<Block> chest = Replacer.chestFor(wood(biome));
-        if (chest.isEmpty()) chest = Replacer.chestFor(VehicleConfig.DEFAULT_WOOD.get());
+        String fallback = Replacer.defaultWood(region.getLevel().dimension());
+        Optional<Block> chest = Replacer.chestFor(wood(biome, fallback));
+        if (chest.isEmpty()) chest = Replacer.chestFor(fallback);
+        if (chest.isEmpty()) chest = Replacer.chestFor(Config.DEFAULT_WOOD.get());
         if (chest.isEmpty()) return;
 
         ItemStack stack = new ItemStack(cart ? Items.CHEST_MINECART : Items.OAK_CHEST_BOAT);
@@ -82,20 +84,27 @@ public final class VehicleChests {
         }
     }
 
-    private static String wood(Holder<Biome> biome) {
+    private static String wood(Holder<Biome> biome, String fallback) {
+        return listedWood(biome).or(() -> treeWood(biome)).orElse(fallback);
+    }
+
+    /** Wood listed for this biome in biomeWoods. */
+    static Optional<String> listedWood(Holder<Biome> biome) {
         String id = biome.unwrapKey().map(k -> k.location().toString()).orElse("");
-        for (String entry : VehicleConfig.BIOMES.get()) {
+        for (String entry : Config.BIOMES.get()) {
             String[] parts = entry.split("=");
-            if (parts[0].trim().equals(id)) return parts[1].trim();
+            if (parts.length == 2 && parts[0].trim().equals(id)) return Optional.of(parts[1].trim());
         }
-        if (VehicleConfig.DETECT_TREES.get()) {
-            Map<String, Double> chances = new LinkedHashMap<>();
-            biome.value().getGenerationSettings().features().forEach(step ->
-                    step.forEach(placed -> addTrees(placed.value(), 1.0, chances)));
-            var best = chances.entrySet().stream().max(Map.Entry.comparingByValue());
-            if (best.isPresent()) return best.get().getKey();
-        }
-        return VehicleConfig.DEFAULT_WOOD.get();
+        return Optional.empty();
+    }
+
+    /** Most common tree wood of the biome, or empty if detection is off or it has no trees. */
+    static Optional<String> treeWood(Holder<Biome> biome) {
+        if (!Config.DETECT_TREES.get()) return Optional.empty();
+        Map<String, Double> chances = new LinkedHashMap<>();
+        biome.value().getGenerationSettings().features().forEach(step ->
+                step.forEach(placed -> addTrees(placed.value(), 1.0, chances)));
+        return chances.entrySet().stream().max(Map.Entry.comparingByValue()).map(Map.Entry::getKey);
     }
 
     private static Optional<String> woodOf(Block log) {
