@@ -1,9 +1,9 @@
 {
-  "woodswap.configuration.title": "Wood Swap Settings",
+  "woodswap.configuration.title": "Woodswap Settings",
   "woodswap.configuration.section.woodswap.common.toml": "General Settings",
-  "woodswap.configuration.section.woodswap.common.toml.title": "Wood Swap: General",
+  "woodswap.configuration.section.woodswap.common.toml.title": "Woodswap: General",
   "woodswap.configuration.section.woodswap.vehicles.toml": "Vehicle Settings",
-  "woodswap.configuration.section.woodswap.vehicles.toml.title": "Wood Swap: Vehicles",
+  "woodswap.configuration.section.woodswap.vehicles.toml.title": "Woodswap: Vehicles",
 
   "woodswap.configuration.defaultWood": "Default Wood",
   "woodswap.configuration.bonusChestWood": "Bonus Chest Wood",

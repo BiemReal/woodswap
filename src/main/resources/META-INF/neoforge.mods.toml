@@ -6,7 +6,7 @@ issueTrackerURL = "https://github.com/BiemReal/woodswap/issues"
 [[mods]]
 modId = "woodswap"
 version = "1.1.0"
-displayName = "Wood Swap"
+displayName = "Woodswap"
 logoFile = "logo.png"
 logoBlur = false
 description = "Makes structure wood blocks match their wood type using Woodworks and Quark."
